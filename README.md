@@ -6,6 +6,8 @@ lifecycle contract (`bin/`, `fleet.conf`, deploy workflows, `compose.yaml`) with
 Listens on `0.0.0.0:$PORT` (default `3000`) and serves at the root (`/`) of its own hostname
 (`https://<hash>.<FLEET_APP_DOMAIN>/`); the health check hits `/`. In the container: the static build (`dist/`) behind nginx.
 
+**UI:** screens are built from the bundled design kit; read [`DESIGN.md`](DESIGN.md) first.
+
 ## Origin
 
     npm create vite@latest qode-react-js-template-v1 -- --template react --no-interactive
