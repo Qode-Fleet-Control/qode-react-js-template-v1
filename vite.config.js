@@ -1,3 +1,5 @@
+import path from 'node:path'
+import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
@@ -9,7 +11,13 @@ const allowedHosts = process.env.FLEET_APP_HOST ? [process.env.FLEET_APP_HOST] :
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
+  // `@/...` imports resolve to src/ (the design kit and DESIGN.md use them).
+  resolve: {
+    alias: {
+      '@': path.resolve(import.meta.dirname, './src'),
+    },
+  },
   server: { allowedHosts },
   preview: { allowedHosts },
 })
